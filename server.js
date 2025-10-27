@@ -125,7 +125,7 @@ app.get('/api/leaderboard', async (_req, res) => {
 const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Rank CS Majors @ UIUC</title>
+<title>Rank ECE Majors @ UIUC</title>
 <style>
   :root { --bg:#0b1020; --card:#121a33; --muted:#9fb0d0; --accent:#22315a; --pill:#162143; }
   *{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#060a18,#0b1020);color:#eaf2ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
@@ -144,7 +144,7 @@ const html = `<!doctype html>
   @media (max-width:1100px){ main{flex-direction:column} .sidebar{width:auto;height:auto;position:relative} }
 </style>
 </head><body>
-<header><h1>Rank CS Majors at UIUC</h1><h2>who's more cracked?</h2></header>
+<header><h1>Rank ECE Majors at UIUC</h1><h2>who's more cracked?</h2></header>
 <main>
   <div class="left">
     <div class="arena">
