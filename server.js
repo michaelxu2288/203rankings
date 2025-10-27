@@ -1,3 +1,4 @@
+
 // Facemash-Mini — Express + Vercel KV (Upstash Redis)
 // Local:  npm i express @upstash/redis && node server.js
 // Vercel: uses vercel.json to route all paths to this file
@@ -19,7 +20,11 @@ const people = [
   { id: 5, name: 'James Yang' },
   { id: 6, name: 'Pratyush Ashok Anand' },
   { id: 7, name: 'Liam Jose' },
-  { id: 8, name: 'Jeffrey Cheng' }
+  { id: 8, name: 'Jeffrey C (AE mzwu)' },
+  // { id: 12, name : 'Ivan Thomas Abraham' },
+  // { id: 11, name : 'Chris Zhang' },
+  { id: 9, name : 'Ryan Souka (Aero mzwu)' },
+  // { id: 10, name : 'Claire Chen' }
 ];
 
 // ---- KV (Upstash Redis) ----
@@ -144,6 +149,8 @@ const html = `<!doctype html>
   @media (max-width:1100px){ main{flex-direction:column} .sidebar{width:auto;height:auto;position:relative} }
 </style>
 </head><body>
+
+
 <header><h1>Rank ECE Majors at UIUC</h1><h2>who's more cracked?</h2></header>
 <main>
   <div class="left">
@@ -169,6 +176,31 @@ const html = `<!doctype html>
   var boardList = document.getElementById('boardList');
   var lastPair = null;
 
+  // === Mattj-only photo on pair cards (current DOM) ===
+  const MATTJ_IMG = "https://i.ibb.co/SD884tTQ/14-BE6-E72-5461-42-C3-A826-56-FB81843-F1-E.jpg";
+ // replace with a stable URL (Discord links often expire)
+  function isMattj(name) { return (name || '').trim().toLowerCase() === 'mattjew wu'; }
+  
+  function applyMattjInPair(){
+    [leftCard, rightCard].forEach(card => {
+      if (!card) return;
+      const nameEl = card.querySelector('.name');
+      const imgEl  = card.querySelector('.pfp'); // the IMG rendered by profileHTML
+      if (nameEl && imgEl && isMattj(nameEl.textContent)) {
+        imgEl.src = MATTJ_IMG;
+        imgEl.referrerPolicy = 'no-referrer'; // helps with some CDNs
+      }
+    });
+  }
+  
+  // re-apply whenever either card re-renders
+  const obsCfg = { childList: true, subtree: true };
+  if (leftCard)  new MutationObserver(applyMattjInPair).observe(leftCard,  obsCfg);
+  if (rightCard) new MutationObserver(applyMattjInPair).observe(rightCard, obsCfg);
+  
+
+
+
   function avatar(name){
     return 'https://ui-avatars.com/api/?name='+encodeURIComponent(name)+'&background=0D8ABC&color=fff&size=256';
   }
@@ -184,6 +216,7 @@ const html = `<!doctype html>
   async function loadPair(){
     leftCard.innerHTML = '<div class="muted">Loading…</div>';
     rightCard.innerHTML = '<div class="muted">Loading…</div>';
+    applyMattjInPair(); 
     var r = await fetch('/api/pair'); var data = await r.json();
     var a = data.a, b = data.b; lastPair = { aId:a.id, bId:b.id };
     leftCard.innerHTML = profileHTML(a); rightCard.innerHTML = profileHTML(b);
@@ -213,6 +246,14 @@ const html = `<!doctype html>
         '<div class="muted">W '+ row.wins +' · L '+ row.losses +' · D '+ row.draws +'</div></div>' +
         '<div style="text-align:right;font-weight:700">'+ row.rating +'</div>';
       boardList.appendChild(div);
+
+      // --- only for Mattjew: swap leaderboard image to real pfp
+      if (isMattj(row.name)) {
+        const img = div.querySelector('.lb-img');
+        if (img) img.src = MATTJ_IMG;
+      }
+
+      //end only for mattjew
     }
   }
   equalBtn.onclick = voteEqual;
