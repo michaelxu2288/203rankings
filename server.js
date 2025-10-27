@@ -13,13 +13,13 @@ app.use(express.json());
 
 // ---- People (edit freely) ----
 const people = [
-  { id: 1, name: 'Michael Xu' },
+  { id: 7, name: 'Michael Xu' },
   { id: 2, name: 'Sanjit Sriram' },
   { id: 3, name: 'Mattjew Wu' },
   { id: 4, name: 'Deepan Raj' },
   { id: 5, name: 'James Yang' },
   { id: 6, name: 'Pratyush Ashok Anand' },
-  { id: 7, name: 'Liam Jose' },
+  { id: 1, name: 'Liam Jose' },
   { id: 8, name: 'Jeffrey C (AE mzwu)' },
   // { id: 12, name : 'Ivan Thomas Abraham' },
   // { id: 11, name : 'Chris Zhang' },
